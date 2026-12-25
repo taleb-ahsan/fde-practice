@@ -3,6 +3,7 @@ from datetime import date
 import pytest
 
 from fde_practice.dates import parse_date
+from fde_practice import dates
 
 # FORMATS = ["%Y-%m-%d", "%m/%d/%Y", "%m/%d/%y", "%b %d, %Y", "%B %d %Y", "%B %d, %Y"]
 
@@ -13,5 +14,6 @@ def test_parse_different_formats(input_date: str) -> None:
 
 @pytest.mark.parametrize("word, expected_date",
     [("today", date(2026, 3, 5)), ("yesterday", date(2026, 3, 4)), ("tomorrow", date(2026, 3, 6))])
-def test_relative_dates(word: str, expected_date: date) -> None:
+def test_relative_dates(word: str, expected_date: date, monkeypatch:pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(dates, "_today", lambda: date(2026, 3, 5))
     assert parse_date(word) == expected_date
