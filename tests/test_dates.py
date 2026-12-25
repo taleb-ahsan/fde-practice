@@ -4,7 +4,11 @@ import pytest
 
 from fde_practice.dates import parse_date
 
+# FORMATS = ["%Y-%m-%d", "%m/%d/%Y", "%m/%d/%y", "%b %d, %Y", "%B %d %Y", "%B %d, %Y"]
 
-@pytest.fixture
-def test_parse_iso_format() -> None:
-    assert parse_date("2026-03-05") == date(2026, 3, 5)
+@pytest.mark.parametrize("input_date",
+    ["2026-03-05", "03/05/2026", "03/05/26", "Mar 05, 2026", "March 05 2026", "March 05, 2026"])
+def test_parse_different_formats(input_date: str) -> None:
+    assert parse_date(input_date) == date(2026, 3, 5)
+
+@pytest.mark.parametrize()
