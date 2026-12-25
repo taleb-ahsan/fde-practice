@@ -11,4 +11,8 @@ from fde_practice.dates import parse_date
 def test_parse_different_formats(input_date: str) -> None:
     assert parse_date(input_date) == date(2026, 3, 5)
 
-@pytest.mark.parametrize()
+@pytest.mark.parametrize("input_date",
+    [("today", date(2026, 3, 5)), ("yesterday", date(2026, 3, 4)), ("tomorrow", date(2026, 3, 6))])
+def test_relative_dates(input_date: str) -> None:
+    assert parse_date(input_date[0]) == input_date[1]
+    
